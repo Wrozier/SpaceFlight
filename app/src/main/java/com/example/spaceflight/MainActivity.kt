@@ -5,11 +5,27 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -50,35 +66,32 @@ fun ArticleListScreen(
     viewModel: SpaceFlightViewModel,
     modifier: Modifier = Modifier
 ) {
-    val state by viewModel.spaceFlightState.collectAsStateWithLifecycle<SpaceFlightState>()
+    val state by viewModel.spaceFlightState.collectAsStateWithLifecycle()
 
     Box(
         modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        when (val current = state) {
-            is SpaceFlightState.Loading -> {
-                CircularProgressIndicator()
-            }
+        when (val currentState = state) {
+            SpaceFlightState.Loading -> CircularProgressIndicator()
 
             is SpaceFlightState.Error -> {
                 Text(
-                    text = current.message ?: "Something went wrong",
-                    color = MaterialTheme.colorScheme.error,
-                    fontSize = 18.sp
+                    text = currentState.message ?: "Error occurred",
+                    color = MaterialTheme.colorScheme.error
                 )
             }
 
             is SpaceFlightState.Success -> {
-                if (current.articles.isEmpty()) {
+                val articles = currentState.articles
+                if (articles.isEmpty()) {
                     Text("No articles found")
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        contentPadding = PaddingValues(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        items(current.articles) { article ->
+                        items(articles) { article ->
                             ArticleCard(article = article)
                         }
                     }
@@ -93,46 +106,42 @@ fun ArticleCard(
     article: Article,
     modifier: Modifier = Modifier
 ) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-    ) {
+    Card(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp),
+                .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             AsyncImage(
                 model = article.image_url ?: "https://placehold.co/120x120?text=No+Image",
-                contentDescription = "Image for ${article.title}",
-                modifier = Modifier
-                    .size(100.dp)
-                    .padding(end = 16.dp)
+                contentDescription = article.title,
+                modifier = Modifier.size(100.dp)
             )
+
+            Spacer(modifier = Modifier.width(16.dp))
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = article.title,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 3,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
 
-                article.summary?.takeIf { it.isNotBlank() }?.let { summary ->
+                article.summary?.let { summary ->
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = summary,
                         fontSize = 14.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
+                        maxLines = 3,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
 
                 article.authors?.takeIf { it.isNotEmpty() }?.let { authorsList ->
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = authorsList.joinToString(" • ") { it.name },
                         fontSize = 13.sp,
@@ -156,7 +165,7 @@ fun ArticleCardPreview() {
                 image_url = "https://example.com/starship.jpg",
                 summary = "The vehicle reached orbital velocity before performing a controlled splashdown...",
                 published_at = "2025-11-15T14:30:00Z",
-                authors = listOf(Author(name = "Elon Musk", socials = ""))
+                authors = listOf(Author(name = "Elon Musk"))
             )
         )
     }

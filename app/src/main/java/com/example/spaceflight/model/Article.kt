@@ -9,14 +9,9 @@ data class Article(
     val id: Int,
     val title: String,
     val url: String,
-    val image_url: String?,         // nullable in API
-    val summary: String?,
-    val published_at: String?,
-    val authors: List<Author>? = null
+    val image_url: String,         // nullable in API
+    val summary: String,
+    val published_at: String,
+    val authors: List<Author>
 )
 
-//data class Author(
-//    val name: String,
-//    val socials: Any
-//    // add more if your API returns socials, etc.
-//)
