@@ -1,0 +1,17 @@
+package com.example.spaceflight.remote
+import com.example.spaceflight.api.SpaceApi
+import retrofit2.Retrofit
+import retrofit2.converter.gson.GsonConverterFactory
+
+
+object RetrofitClient {
+    private const val BASE_URL = "https://spacenews.com/"
+
+    val api: SpaceApi by lazy {
+        Retrofit.Builder()
+            .baseUrl(BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(SpaceApi::class.java)
+    }
+}
