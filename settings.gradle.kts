@@ -5,6 +5,7 @@ pluginManagement {
                 includeGroupByRegex("com\\.android.*")
                 includeGroupByRegex("com\\.google.*")
                 includeGroupByRegex("androidx.*")
+                excludeGroupByRegex("com\\.google\\.devtools.*")
             }
         }
         mavenCentral()
@@ -24,4 +25,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "SpaceFlight"
 include(":app")
- 

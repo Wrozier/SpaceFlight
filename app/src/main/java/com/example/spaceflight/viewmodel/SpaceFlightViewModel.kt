@@ -7,9 +7,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.koin.android.annotation.KoinViewModel
 
+
+//@KoinViewModel
 class SpaceFlightViewModel(
-    private val repository: SpaceFlightRepository = SpaceFlightRepository()
+    private val repository: SpaceFlightRepository
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<SpaceFlightState>(SpaceFlightState.Loading)
@@ -19,20 +22,16 @@ class SpaceFlightViewModel(
         fetchArticles()
     }
 
-    private fun fetchArticles() {
+    fun fetchArticles() {  // made public for refresh support
         viewModelScope.launch {
             _state.value = SpaceFlightState.Loading
 
             val result = repository.getArticles(limit = 20, offset = 0)
 
-            _state.value = if (result.isSuccess) {
-                val articles = result.getOrNull() ?: emptyList()
-                SpaceFlightState.Success(articles)
-            } else {
-                SpaceFlightState.Error(
-                    result.exceptionOrNull()?.message ?: "Unknown Error"
-                )
-            }
+            _state.value = result.fold(
+                onSuccess = { SpaceFlightState.Success(it) },
+                onFailure = { SpaceFlightState.Error(it.message ?: "Unknown error") }
+            )
         }
     }
 }

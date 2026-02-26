@@ -5,7 +5,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 
 object RetrofitClient {
-    private const val BASE_URL = "https://api.spaceflightnewsapi.net/"
+    private const val BASE_URL = "https://api.spaceflightnewsapi.net/v4/"
 
     val api: SpaceApi by lazy {
         Retrofit.Builder()
