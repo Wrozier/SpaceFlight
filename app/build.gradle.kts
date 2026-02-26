@@ -68,6 +68,7 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
     implementation("com.squareup.okhttp3:okhttp:5.0.0")
+    implementation(libs.androidx.compose.foundation)
     debugImplementation("com.squareup.okhttp3:logging-interceptor:5.0.0")
 
     // Koin

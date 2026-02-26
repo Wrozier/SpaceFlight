@@ -31,6 +31,7 @@ koin-annotations = "2.3.1"  # Stable version
         # assuming this is your current Kotlin
 ksp    = "2.0.21-1.0.28"
 transportRuntime = "3.3.0"
+foundation = "1.10.3"
 
 
 [libraries]
@@ -73,6 +74,7 @@ koin-test = { module = "io.insert-koin:koin-test" }
 koin-annotations = { module = "io.insert-koin:koin-annotations", version.ref = "koin-annotations" }
 koin-ksp-compiler = { module = "io.insert-koin:koin-ksp-compiler", version.ref = "koin-annotations" }
 transport-runtime = { group = "com.google.android.datatransport", name = "transport-runtime", version.ref = "transportRuntime" }
+androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundation" }
 
 
 [plugins]
